@@ -1,0 +1,19 @@
+name = "base9_cyclotomic_rankin"
+version = "1.0.0"
+defaultTargets = ["Base9CyclotomicRankin", "Challenge", "Solution", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Base9CyclotomicRankin"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "VerifyAxioms"

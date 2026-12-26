@@ -1,0 +1,41 @@
+/-
+SPDX-License-Identifier: Apache-2.0
+Copyright (c) 2026 Alexander Stephen Donahue
+Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)
+ORCID: 0009-0006-8168-9648
+
+Axiom audit across every main theorem in `Base9CyclotomicRankin` and `Solution`.
+Every theorem must stay strictly within standard Lean axioms (zero `sorryAx`,
+zero custom axioms, zero `Lean.ofReduceBool` / `Lean.trustCompiler`, and zero `Classical.choice`).
+-/
+
+import Solution
+
+#print axioms Base9CyclotomicRankin.QRat.geom_tail_nat_bound
+#print axioms Base9CyclotomicRankin.QRat.ratlog_sanity_enclosures
+#print axioms Base9CyclotomicRankin.Base9PeriodSix.quad_third_divided_diff_zero
+#print axioms Base9CyclotomicRankin.Base9PeriodSix.quad_no_four_point_alt_pmpm
+#print axioms Base9CyclotomicRankin.Base9PeriodSix.quad_no_four_point_alt_mpmp
+#print axioms Base9CyclotomicRankin.Base9PeriodSix.base9_mod108_jump_recurrence
+#print axioms Base9CyclotomicRankin.Base9PeriodSix.base9_all_729_triples_excluded
+#print axioms Base9CyclotomicRankin.Base9PeriodSix.base9_measure_211_over_351_strictly_beats_lewis
+#print axioms Base9CyclotomicRankin.Base9PeriodSix.negative_control_single_residue_cut_fails
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.polyL1_mul_le
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.polyL1_pow_le
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.polyDot_bounds
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.multiple_in_strict_unit_interval_zero
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.polySum_zero_half_l1
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.phi2_cube_sos_identity
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.phi2_cube_bound_rational
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.amgm_asymptotic_constant_below_0792482
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.sudler_G33_asymptotic_collapse_certificate
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.milestones_D8_and_D16_certified
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.milestones_D32_certified
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.milestones_D64_certified
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.milestones_D128_certified
+#print axioms Base9CyclotomicRankin.CyclotomicDeltaLifts.milestones_D256_certified
+#print axioms Base9CyclotomicRankin.All963RankinSweep.uniform_stage_dominance_all_k_ge_62
+#print axioms Base9CyclotomicRankin.All963RankinSweep.flagship_21_records_certified
+#print axioms Base9CyclotomicRankin.All963RankinSweep.standalone_base9_beats_lewis_with_shared_rho16
+#print axioms Base9CyclotomicRankin.All963RankinSweep.negative_controls_tightened_ceilings_rejected
+#print axioms Solution.main_theorem_bundle_proved

@@ -1,0 +1,63 @@
+'Base9CyclotomicRankin.QRat.geom_tail_nat_bound' depends on axioms: [propext, Quot.sound]
+'Base9CyclotomicRankin.QRat.ratlog_sanity_enclosures' depends on axioms: [propext, Quot.sound]
+'Base9CyclotomicRankin.Base9PeriodSix.quad_third_divided_diff_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.Base9PeriodSix.quad_no_four_point_alt_pmpm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.Base9PeriodSix.quad_no_four_point_alt_mpmp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.Base9PeriodSix.base9_mod108_jump_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.Base9PeriodSix.base9_all_729_triples_excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.Base9PeriodSix.base9_measure_211_over_351_strictly_beats_lewis' depends on axioms: [propext,
+ Quot.sound]
+'Base9CyclotomicRankin.Base9PeriodSix.negative_control_single_residue_cut_fails' does not depend on any axioms
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.polyL1_mul_le' depends on axioms: [propext, Quot.sound]
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.polyL1_pow_le' depends on axioms: [propext, Quot.sound]
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.polyDot_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.multiple_in_strict_unit_interval_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.polySum_zero_half_l1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.phi2_cube_sos_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.phi2_cube_bound_rational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.amgm_asymptotic_constant_below_0792482' depends on axioms: [propext,
+ Quot.sound]
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.sudler_G33_asymptotic_collapse_certificate' depends on axioms: [propext,
+ Quot.sound]
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.milestones_D8_and_D16_certified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.milestones_D32_certified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.milestones_D64_certified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.milestones_D128_certified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.CyclotomicDeltaLifts.milestones_D256_certified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.All963RankinSweep.uniform_stage_dominance_all_k_ge_62' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Base9CyclotomicRankin.All963RankinSweep.flagship_21_records_certified' depends on axioms: [propext, Quot.sound]
+'Base9CyclotomicRankin.All963RankinSweep.standalone_base9_beats_lewis_with_shared_rho16' depends on axioms: [propext,
+ Quot.sound]
+'Base9CyclotomicRankin.All963RankinSweep.negative_controls_tightened_ceilings_rejected' depends on axioms: [propext,
+ Quot.sound]
+'Solution.main_theorem_bundle_proved' depends on axioms: [propext, Classical.choice, Quot.sound]

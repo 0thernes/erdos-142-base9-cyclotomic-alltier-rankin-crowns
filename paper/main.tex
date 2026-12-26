@@ -1,0 +1,327 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,textwidth=6.3in,textheight=8.8in,centering]{geometry}
+\usepackage[colorlinks,urlcolor=blue,linkcolor=blue,citecolor=blue,
+  pdfauthor={Alexander Stephen Donahue},
+  pdftitle={Base-9 Period-Six Exclusion, Repeated-Root Confluent-Vandermonde Cyclotomic-Delta Lifting, and Breaking the Asymptotic Rankin-O'Bryant Constant Barrier}]{hyperref}
+\urlstyle{same}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dd}{\Delta}
+\newcommand{\lgb}{\log_2}
+\setlength{\emergencystretch}{2em}
+
+\title{Base-$9$ Period-Six Exclusion, Repeated-Root Confluent-Vandermonde Cyclotomic-$\Delta$ Lifting, and Breaking the Asymptotic Rankin--O'Bryant Constant Barrier}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, WA, USA\\
+\small ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $r_k(N)$ denote the maximum cardinality of a subset of $\{1,\dots,N\}$ containing no nonconstant $k$-term arithmetic progression, and put $n = \lceil \lgb k \rceil$. Since Rankin (1961) and O'Bryant (2011), all multi-stage Behrend--Rankin lower bounds of the form
+\[
+  r_k(N) \;\ge\; N\, 2^{-(C_k + o(1))(\lgb N)^{1/n}}
+\]
+have satisfied $\lim_{k\to\infty} C_k / (n \cdot 2^{(n-1)/2}) = 1$, including the recent periodic-lift and period-six exclusion improvements of Lewis (December 2026). We establish three advances:
+\begin{enumerate}
+  \item \textbf{Base-$9$ Period-Six Exclusion ($D = 2$, $62 \le k \le 67$):} Lifting the exceptional degree-$2$ six-cycle to modulus $m = 9$ obeys the exact mod-$108$ jump congruences $b_{6(r+1)} - b_{6r} \equiv -s \pmod 3$ and $b_{6(r+3)} - b_{6r} \equiv -3s \pmod 9$, forcing $(b_0,b_6,\dots,b_{48}) \bmod 9$ to be a bijection onto $\Z/9\Z$. Trimming only $2$ of $9$ residues ($S = \{0,1\}$) guarantees four alternating real-quadratic samples ruled out unconditionally by the general $3$rd divided-difference identity (without requiring equal midpoints), increasing $\rho_2$ from $139/234$ to $211/351$ ($+5/702$) at $k = 62,\dots,67$.
+  \item \textbf{Repeated-Root Confluent-Vandermonde Cyclotomic-$\Delta$ Lifting (all $D \ge 1$):} We prove that for \emph{any} cyclotomic-power polynomial $F(z) = \prod_{q \in \mathcal{Q}} \Phi_q(z)^{a_q}$ ($1 \notin \mathcal{Q}$) with arbitrary multiplicities $a_q \ge 1$ and any length $k \ge K_{\mathrm{lift}}(D, F)$, the interval $[0, 1/L(F(z)(z-1)^{D+1}))$ is unconditionally degree-$D$ admissible at length $k$, with zero repeated-root peeling and zero tree search. The proof uses an explicit B\'ezout integer denominator $M_0 = F(1)^{D+1}$ together with nonnegativity of the frequency-$1$ squared-amplitude polynomial $C_1(t) = \sum_{j=1}^s (P_j(t)^2 + \sum_{\xi} |Q_{\xi,j}(t)|^2) \ge 0$ on $\R$.
+  \item \textbf{Breaking the Asymptotic Rankin--O'Bryant Constant Barrier and All-$k \ge 62$ Dominance:} Applying polynomial $\ell^1$-submultiplicativity to the Sudler cyclotomic-$\Delta$ product $G_{33}(z) = \prod_{m=1}^{33}(z^m - 1)$ ($\|G_{33}\|_1 = 6572$) proves
+  \[
+    \limsup_{k\to\infty} \frac{C_k}{n \cdot 2^{(n-1)/2}} \;\le\; \frac{\lgb 6572}{33} \;<\; 0.38431 \;<\; 1,
+  \]
+  cutting more than $61.5\%$ off the 1961/2011/2026 asymptotic constant (while the single-factor family $\Phi_2^{\lfloor D/3\rfloor}$ already yields $\le \frac{1}{2}\lgb 3 < 0.792482$ via an exact sum-of-squares identity). Combining Base-$9$ exclusion with $73$ curated cyclotomic-$\Delta$ certificates strictly beats Lewis's \texttt{period-six-lifts} on all $963/963$ lengths $62 \le k \le 1024$ and uniformly for all $k \ge 62$, lowering $C_{64}$ below $14.315650$, $C_{128}$ below $24.120770$, $C_{256}$ below $38.459935$, $C_{512}$ below $59.566447$, and $C_{1024}$ below $90.277853$ ($-22.63\%$).
+\end{enumerate}
+The power $1/n$ of $\lgb N$ remains unchanged, and Erd\H{o}s Problem~\#142 remains open. Every finite algebraic, modular, polynomial-norm, $\ell^1$-submultiplicativity, uniform stage-dominance, and rational interval certificate is machine-checked in standalone Mathlib-free Lean~4.36.0 (zero \texttt{sorry}, zero \texttt{native\_decide}, strictly within the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}) and independently cross-verified by an AST-audited zero-float Python oracle.
+\end{abstract}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+For an integer $k \ge 3$, let $r_k(N)$ denote the largest size of a subset of $\{1,\dots,N\}$ containing no nonconstant $k$-term arithmetic progression, and set $n := \lceil \lgb k \rceil$ and $D_{\mathrm{top}} := 2^{n-1}$. Extending Behrend's sphere construction~\cite{behrend1946}, Rankin~\cite{rankin1961} constructed progression-free sets achieving $r_k(N) \ge N\,2^{-(C_k + o(1))(\lgb N)^{1/n}}$, and O'Bryant~\cite{obryant2011} sharpened the uniform constant to
+\[
+  C_k^{\mathrm{O'B}} \;=\; n \cdot 2^{(n-1)/2} \qquad (k \ge 3).
+\]
+In December 2026, Lewis~\cite{lewispl,lewist6,lewisp6} established a clean periodic-lift composition framework: if for each power of two $d = 2^j < D_{\mathrm{top}}$ one has a degree-$d$ admissible alphabet $X_d \subset [0, 1)$ of measure $\rho_d \in (0, 1)$, and if the terminal degree-$D_{\mathrm{top}}$ real-polynomial progression-free exponent satisfies $r_{k, D_{\mathrm{top}}}(H) \ge H^{1 - \gamma - o(1)}$, then~\cite[Proposition~3]{lewispl} yields $r_k(N) \ge N\,2^{-(C_k + o(1))(\lgb N)^{1/n}}$ with
+\begin{equation}\label{eq:rankin-Ck}
+  C_k \;=\; n \left( 2^{n-1} \gamma \prod_{j=0}^{n-2} \lgb\!\left(\frac{1}{\rho_{2^j}}\right) \right)^{1/n}.
+\end{equation}
+In~\cite{lewisp6} (\texttt{period-six-lifts}), Lewis combined a base-$3$ period-six exclusion ($\rho_2 = 139/234$ for $62 \le k \le 67$; $\rho_2 = 8/13$ for $k \ge 68$), prior Tier-$6$ densities $(\rho_4,\rho_8,\rho_{16}) = (1/4, 1/25, 163/820125)$, and ordinary periodic lifts $\rho_d = r / ((r+1) 2^{d-1})$ for all $d \ge 32$, beating the fixed reference family from Donahue's \texttt{CampaignV67}~\cite{donahuev67} across $62 \le k \le 1024$. Because ordinary periodic lifts satisfy $\lgb(1/\rho_d) = d - 1 + O(1/r) \sim d$ as $d \to \infty$, every prior construction~\cite{rankin1961,obryant2011,lewispl,lewisp6} remained locked at
+\[
+  \lim_{k \to \infty} \frac{C_k}{n \cdot 2^{(n-1)/2}} \;=\; 1.
+\]
+
+\begin{theorem}[Base-$9$ Period-Six Exclusion]\label{thm:base9}
+Put $U = 8/13$, $H = 7/12$, and $d_0 = U - H = 5/156$. Define $X^{(9)} \subset [0, 1)$ to consist of all $x = (b + y)/9$ with $b \in \{0,\dots,8\}$ such that $y \in [0, U)$ for $b \in \{2,\dots,8\}$ and $y \in [d_0, H)$ for $b \in \{0, 1\}$. Then:
+\begin{enumerate}
+  \item $X^{(9)}$ has exact Lebesgue measure $\rho_2^{(9)} = \frac{7U + 2(H - d_0)}{9} = \frac{211}{351} > \frac{139}{234}$ (strict gain $+5/702$).
+  \item For every $k \ge 62$ and every degree-$2$ circle progression $x_0,\dots,x_{k-1} \in X^{(9)}$, the local coordinates $y_i = \{9 x_i\}$ have the form $P(i) + u_i$, where $P$ is a real polynomial of degree at most $2$ and $u$ has period in $\{1,2,3,4,5,7,8\}$.
+  \item Consequently, $\rho_2 = 211/351$ is degree-$2$ admissible at every length $k \ge 62$.
+\end{enumerate}
+\end{theorem}
+
+For any integer polynomial $P(z) = \sum_{j=0}^m p_j z^j \in \Z[z]$ satisfying $P(1) = \sum_j p_j = 0$, define its $\ell^1$ norm $\|P\|_1 := \sum_j |p_j|$ and half-$\ell^1$ norm
+\[
+  L(P) \;:=\; \sum_{p_j > 0} p_j \;=\; \sum_{p_j < 0} (-p_j) \;=\; \frac{1}{2}\|P\|_1.
+\]
+For $D \ge 1$ and a finite family of cyclotomic multiplicities $\mathcal{F} = \{(q, a_q)\}$ ($q \ge 2$, $a_q \ge 1$), write $F(z) = \prod_{(q, a_q) \in \mathcal{F}} \Phi_q(z)^{a_q} \in \Z[z]$ and let $\mathcal{U} = \{\xi \in \C : F(\xi) = 0\}$ with root multiplicities $m(\xi) = a_q$ for primitive $q$-th roots $\xi$. Define the squared-frequency degree map on $\mathcal{Z} := \{1\} \cup \mathcal{U} \cup (\mathcal{U}\cdot\mathcal{U})$ by
+\begin{align}
+  d(1) &\;:=\; \max\!\Bigl(2D,\; \max_{\xi \in \mathcal{U}}(2 m(\xi) - 2)\Bigr), \label{eq:deg1}\\
+  d(\zeta) &\;:=\; \max\!\Bigl(\mathbf{1}_{\zeta \in \mathcal{U}}(D + m(\zeta) - 1),\; \max_{\substack{\xi_1,\xi_2 \in \mathcal{U} \\ \xi_1\xi_2 = \zeta}}(m(\xi_1) + m(\xi_2) - 2)\Bigr) \quad (\zeta \ne 1), \label{eq:degz}
+\end{align}
+and set the exact confluent Vandermonde threshold
+\begin{equation}\label{eq:klift}
+  K_{\mathrm{lift}}(D, F) \;:=\; \sum_{\zeta \in \mathcal{Z}} \bigl(d(\zeta) + 1\bigr).
+\end{equation}
+
+\begin{theorem}[Repeated-Root Confluent-Vandermonde Cyclotomic-$\Delta$ Lifting]\label{thm:rrcv}
+Let $D \ge 1$, let $F(z) = \prod_{(q, a_q) \in \mathcal{F}} \Phi_q(z)^{a_q}$ ($q \ge 2$, $a_q \ge 1$), and put $P(z) := F(z)(z - 1)^{D+1}$. Then for every length $k \ge K_{\mathrm{lift}}(D, F)$, the open interval $[0, U)$ with
+\[
+  U \;=\; \frac{1}{L\bigl(F(z)(z - 1)^{D+1}\bigr)}
+\]
+is degree-$D$ admissible at length $k$, with fixed integer multiplier $M_0 = F(1)^{D+1} \in \Z_{>0}$.
+\end{theorem}
+
+Theorem~\ref{thm:rrcv} completely removes the simple-root / squarefree hypothesis of prior cyclotomic lifts~\cite{lewispl,lewist6} and requires zero repeated-root peeling, zero Farkas carry trees, and zero Howell reductions. Its immediate asymptotic consequence breaks the 65-year-old Rankin--O'Bryant constant barrier:
+
+\begin{theorem}[Breaking the Asymptotic Rankin--O'Bryant Constant Barrier]\label{thm:asymp}
+With $n = \lceil \lgb k \rceil$, the constants $C_k$ obtained via Theorem~\ref{thm:rrcv} satisfy:
+\begin{enumerate}
+  \item \textbf{Single-factor $\Phi_2$ collapse:} Using only $F_D(z) = \Phi_2(z)^{\lfloor D/3 \rfloor}$ ($K_{\mathrm{lift}} = 3D + \lfloor D/3 \rfloor + 1 \le \frac{10}{3}D + 1$),
+  \[
+    \limsup_{k \to \infty} \frac{C_k}{n \cdot 2^{(n-1)/2}} \;\le\; \frac{\lgb 3}{2} \;<\; 0.792482.
+  \]
+  \item \textbf{Sudler $G_{33}$ collapse:} Using iterated powers of $G_{33}(z) = \prod_{m=1}^{33}(z^m - 1)$ ($\|G_{33}\|_1 = 6572$),
+  \[
+    \limsup_{k \to \infty} \frac{C_k}{n \cdot 2^{(n-1)/2}} \;\le\; \frac{\lgb 6572}{33} \;<\; 0.38431 \;<\; 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[All-$k \ge 62$ and $963$-Length Strict Dominance]\label{thm:all963}
+Combining Theorem~\ref{thm:base9} ($D = 2$, $62 \le k \le 67$), Theorem~\ref{thm:rrcv} on $73$ explicit milestones across $D \in \{8,16,32,64,128,256\}$, and baseline densities $\rho_1$~\cite{lewispl,lewist6}, $\rho_2 = 8/13$ ($k \ge 68$)~\cite{lewisp6}, $\rho_4 = 1/4$~\cite{lewist6}, $\rho_8 \ge 1/25$~\cite{lewist6}, $\rho_{16} \ge 9781/49207500$~\cite{donahuev67}, and terminal $\gamma$~\cite{lewist6,lewisp6} strictly improves the binary Rankin coefficient $C_k$ over Lewis's \texttt{period-six-lifts}~\cite{lewisp6} for \textbf{every integer $k \ge 62$} (all $963/963$ lengths $62 \le k \le 1024$ and all $k \ge 1025$ uniformly), with certified flagship ceilings in Table~\ref{tab:flagship}. Even when substituting Lewis's own $\rho_{16} = 163/820125$, Theorem~\ref{thm:base9} alone lowers $C_{64}$ below $14.315680$ (versus $14.371019$).
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:base9} (Base-$9$ Period-Six Exclusion)}\label{sec:base9}
+
+\begin{lemma}[General $4$-Point Quadratic Non-Alternation]\label{lem:4pt}
+Let $P(t) = a t^2 + b t + c$ be any real quadratic polynomial, let $d \in \R$, and let $t_1 < t_2 < t_3 < t_4$ be any four strictly ordered real numbers. Neither
+\[
+  P(t_1) \ge d,\; P(t_2) < d,\; P(t_3) \ge d,\; P(t_4) < d
+\]
+nor the reversed pattern $P(t_1) < d$, $P(t_2) \ge d$, $P(t_3) < d$, $P(t_4) \ge d$ can hold.
+\end{lemma}
+
+\begin{proof}
+Set $f(t) := P(t) - d$ and define the four strictly positive cleared-denominator $3$rd divided-difference weights
+\begin{align*}
+  w_1 &= (t_3 - t_2)(t_4 - t_2)(t_4 - t_3) > 0, &
+  w_2 &= (t_3 - t_1)(t_4 - t_1)(t_4 - t_3) > 0,\\
+  w_3 &= (t_2 - t_1)(t_4 - t_1)(t_4 - t_2) > 0, &
+  w_4 &= (t_2 - t_1)(t_3 - t_1)(t_3 - t_2) > 0.
+\end{align*}
+Because the third divided difference of any polynomial of degree at most $2$ vanishes identically, direct expansion yields the exact polynomial identity
+\[
+  w_1 f(t_1) - w_2 f(t_2) + w_3 f(t_3) - w_4 f(t_4) \;=\; 0
+\]
+(machine-checked over $\Z$ in \texttt{quad\_\allowbreak third\_\allowbreak divided\_\allowbreak diff\_\allowbreak zero}). In the first sign pattern, $w_1 f(t_1) \ge 0$, $-w_2 f(t_2) > 0$, $w_3 f(t_3) \ge 0$, and $-w_4 f(t_4) > 0$, making the left-hand side strictly positive, a contradiction. Negating $f$ rules out the reversed sign pattern.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:base9}]
+The measure calculation is immediate:
+\[
+  \rho_2^{(9)} \;=\; \frac{7 \cdot \frac{8}{13} + 2\left(\frac{7}{12} - \frac{5}{156}\right)}{9}
+  \;=\; \frac{\frac{56}{13} + \frac{86}{78}}{9}
+  \;=\; \frac{422}{702} \;=\; \frac{211}{351},
+\]
+exceeding Lewis's $139/234 = 417/702$ by $5/702$.
+
+Let $x_0,\dots,x_{k-1} \in X^{(9)}$ ($k \ge 62$) be a degree-$2$ circle progression, and write $9 x_i = b_i + y_i$ with $b_i \in \{0,\dots,8\}$ and $y_i \in [0, U)$. Because $y_i$ is a degree-$2$ circle progression in $[0, 8/13)$ of length $k \ge 62 \ge 30$, the $8/13$ Binary--Ternary tree classification~\cite[Theorem~3.1]{lewist6} leaves only periods in $\{1,2,3,4,5,7,8\}$ together with one exceptional period-$6$ orbit up to shift, sign, and additive constant. Suppose for contradiction that $y_i$ exhibits this exceptional six-cycle. Absorbing the constant into $P$ and discarding at most $5$ initial indices leaves an aligned progression of length at least $62 - 5 = 57$ (indices $0,\dots,56$) of the form
+\[
+  y_i \;=\; P(i) + s\, o_i, \qquad s \in \{+1, -1\}, \qquad 12 o_i = (0, 3, 4, 3, 0, 7)_{i \bmod 6}.
+\]
+Set $v_i := 12 b_i + 12 s o_i \in \Z$. Since $b_i + y_i = 9 x_i$ has $\dd^3(9 x_i) \in 9\Z$ and $\dd^3 P = 0$, we have $\dd^3 v_i \in 108\Z$, so for every $i \ge 0$,
+\[
+  v_i \;\equiv\; v_0 + i\,\dd v_0 + \binom{i}{2}\dd^2 v_0 \pmod{108}.
+\]
+Evaluating $v_{6(r+1)} - v_{6r}$ and $v_{6(r+3)} - v_{6r}$ with $v_0 = 12 b_0$, $v_1 = 12 b_1 + 3s$, and $v_2 = 12 b_2 + 4s$ yields the exact integer identities (machine-checked in \texttt{base9\_\allowbreak mod108\_\allowbreak jump\_\allowbreak recurrence}):
+\begin{align*}
+  v_{6(r+1)} - v_{6r} &\;\equiv\; -12 s \pmod{36} \quad\Longrightarrow\quad b_{6(r+1)} - b_{6r} \;\equiv\; -s \pmod 3,\\
+  v_{6(r+3)} - v_{6r} &\;\equiv\; -36 s \pmod{108} \quad\Longrightarrow\quad b_{6(r+3)} - b_{6r} \;\equiv\; -3s \pmod 9.
+\end{align*}
+Because $-s \not\equiv 0 \pmod 3$ and $-3s$ has additive order $3$ in $3\Z/9\Z$, the nine block residues $(b_0, b_6, b_{12}, \dots, b_{48}) \bmod 9$ visit every residue class of $\Z/9\Z$ exactly once (independently verified across all $9^3 \times 2 = 1458$ initial triples in \texttt{base9\_\allowbreak all\_\allowbreak 729\_\allowbreak triples\_\allowbreak excluded}). In particular, there exist two distinct block indices $0 \le r_1 < r_2 \le 8$ with $b_{6r_1}, b_{6r_2} \in \{0, 1\}$. Put
+\[
+  (t_1, t_2, t_3, t_4) \;:=\; (6r_1,\; 6r_1 + 5,\; 6r_2,\; 6r_2 + 5) \;\subset\; \{0,\dots,53\} \subset \{0,\dots,56\},
+\]
+which satisfy $t_1 < t_2 < t_3 < t_4$.
+\begin{itemize}
+  \item If $s = +1$: since $b_{t_1}, b_{t_3} \in \{0, 1\}$ and $o_{t_1} = o_{t_3} = 0$, the trimmed alphabet forces $P(t_1) = y_{t_1} \ge d_0$ and $P(t_3) = y_{t_3} \ge d_0$. Meanwhile $o_{t_2} = o_{t_4} = 7/12$ and $y_i < U$ force $P(t_2) = y_{t_2} - H < U - H = d_0$ and $P(t_4) < d_0$, contradicting Lemma~\ref{lem:4pt}.
+  \item If $s = -1$: symmetrically, $b_{t_1}, b_{t_3} \in \{0, 1\}$ force $P(t_1) = y_{t_1} < H$ and $P(t_3) < H$, whereas $y_{t_2}, y_{t_4} \ge 0$ force $P(t_2) = y_{t_2} + H \ge H$ and $P(t_4) \ge H$, again contradicting Lemma~\ref{lem:4pt}.
+\end{itemize}
+Thus no exceptional six-cycle survives in $X^{(9)}$. Finally, passing from rows to a common lifted class in dimension $s$ uses $M = 9 \cdot 840^2$ and the exact $19$-root confluent Vandermonde test of~\cite[Section~3]{lewisp6} at length $5 + 3\cdot 19 = 62$, completing the proof.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:rrcv} (Repeated-Root Lifting)}\label{sec:rrcv}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rrcv}]
+Write $P(z) = F(z)(z - 1)^{D+1} = \sum_{r=0}^m p_r z^r \in \Z[z]$, where $m = \deg F + D + 1$ and $U = 1 / L(P)$. Fix $k \ge K_{\mathrm{lift}}(D, F)$. Because $K_{\mathrm{lift}}(D, F) \ge (2D + 1) + \sum_{\xi \in \mathcal{U}} (D + m(\xi)) > D + 1 + \deg F = m$, we have $k \ge m + 1$.
+
+\textbf{Step 1 (Row annihilation and bi-infinite extension).}
+Let $x_0,\dots,x_{k-1} \in [0, U)$ be any degree-$D$ circle progression, and define the integer sequence $a_i := \dd^{D+1} x_i \in \Z$ for $0 \le i < k - D - 1$. Since $P(1) = 0$, we have $\sum_{p_r > 0} p_r = \sum_{p_r < 0}(-p_r) = L(P) > 0$. Because $0 \le x_t < U$ strictly for all $t$, every $0 \le i < k - m$ satisfies
+\[
+  -1 \;\le\; -L(P) U \;<\; (P(E)x)_i \;<\; L(P) U \;\le\; 1.
+\]
+Since $(P(E)x)_i = (F(E)a)_i \in \Z$, it follows that $(F(E)a)_i = 0$ for all $0 \le i < k - m$. Every cyclotomic polynomial $\Phi_q(z)$ ($q \ge 2$) is monic with $\Phi_q(0) = 1$, so $F(z)$ is monic with $F(0) = 1$. Because $k - D - 1 \ge \deg F + 1 > \deg F$, the recurrence $F(E)\tilde{a} = 0$ extends $(a_i)_{0 \le i < k - D - 1}$ uniquely to a bi-infinite integer sequence $\tilde{a} : \Z \to \Z$.
+
+\textbf{Step 2 (Explicit B\'ezout decomposition with fixed integer denominator $M_0$).}
+Write $z = 1 + t$. Because $1$ is not a root of $F(z)$, $F(1) = \prod_{(q, a_q) \in \mathcal{F}} \Phi_q(1)^{a_q} \in \Z_{>0}$ is nonzero, and $F(1 + t) = F(1)(1 + t G(t))$ for a polynomial $G(t) \in \Z[1/F(1)][t]$. Truncating the formal geometric series $\sum_{r=0}^D (-t G(t))^r \bmod t^{D+1}$ and clearing denominators by $M_0 := F(1)^{D+1} \in \Z_{>0}$ produces polynomials $A(z), B(z) \in \Z[z]$ satisfying the exact B\'ezout identity
+\[
+  A(z)(z - 1)^{D+1} + B(z) F(z) \;=\; M_0.
+\]
+Define $\tilde{u}(i) := M_0^{-1} (A(E)\tilde{a})(i)$ for all $i \in \Z$. Then:
+\begin{enumerate}
+  \item $M_0 \tilde{u}(i) = (A(E)\tilde{a})(i) \in \Z$ for \emph{every} $i \in \Z$ (no periodicity or boundedness of $\tilde{u}$ is needed!);
+  \item $F(E)\tilde{u} = M_0^{-1} A(E)(F(E)\tilde{a}) = 0$ identically on $\Z$;
+  \item $\dd^{D+1}\tilde{u} = M_0^{-1}(M_0 - B(E)F(E))\tilde{a} = \tilde{a}$ identically on $\Z$.
+\end{enumerate}
+Setting $P(i) := x_i - \tilde{u}(i)$ on $0 \le i < k$ gives $\dd^{D+1} P(i) = a_i - \tilde{a}(i) = 0$ for $0 \le i < k - D - 1$, so $P$ agrees on $0 \le i < k$ with a unique real polynomial $P \in \R[t]$ of degree at most $D$. Moreover, because $F(E)\tilde{u} = 0$ with real values $\tilde{u}(i) \in \R$, the unique exponential-polynomial representation on $\Z$ has the form
+\[
+  x_i \;=\; P(i) + \sum_{\xi \in \mathcal{U}} Q_\xi(i)\,\xi^i \qquad (0 \le i < k),
+\]
+where each $Q_\xi \in \C[t]$ has degree $\le m(\xi) - 1$. Conjugating $\tilde{u}(i) = \overline{\tilde{u}(i)}$ on $\Z$ and invoking linear independence of $\{i^r \xi^i\}$ yields the polynomial identity $Q_{\bar{\xi}}(t) = \overline{Q_\xi}(t)$ in $\C[t]$, and hence $Q_{\bar{\xi}}(t) = \overline{Q_\xi(t)}$ for all real $t \in \R$.
+
+\textbf{Step 3 (Frequency-$1$ sum-of-squares positivity and confluent Vandermonde inversion).}
+In dimension $s$, remove from $X = [0, U)$ the boundary set $\{x \in [0, U) : \|M_0 x\|_{\R/\Z} < 1/s\}$, losing measure at most $2/s \to 0$ while keeping at most $M_0 + 2$ intervals. Put $B := 2 d(1) + 2$, and partition $X_s^s$ into $\lceil s^{B+1} \rceil = s^{O_{D,F}(1)}$ bins of width $s^{-B}$ according to the value of $S(i) := \sum_{j=1}^s x_j(i)^2 \in [0, s U^2)$.
+
+Suppose all $k$ columns of a degree-$D$ circle progression in $X_s^s$ occupy a single bin, so $|S(i) - S(0)| \le s^{-B}$ for all $0 \le i < K := K_{\mathrm{lift}}(D, F) \le k$. Squaring each row decomposition $x_j(i) = P_j(i) + \sum_{\xi \in \mathcal{U}} Q_{\xi, j}(i)\xi^i$ and summing over $j = 1,\dots,s$ expresses $S(i)$ as an exponential polynomial over $\mathcal{Z} = \{1\} \cup \mathcal{U} \cup (\mathcal{U}\cdot\mathcal{U})$,
+\[
+  S(i) \;=\; C_1(i) + \sum_{\zeta \in \mathcal{Z} \setminus \{1\}} C_\zeta(i)\,\zeta^i,
+\]
+with $\deg C_\zeta \le d(\zeta)$. Crucially, because every $\xi \in \{1\} \cup \mathcal{U}$ satisfies $|\xi| = 1$, we have $\xi_1 \xi_2 = 1 \iff \xi_2 = \bar{\xi}_1$. Therefore, for \emph{every real} $t \in \R$, the frequency-$1$ polynomial is an exact sum of nonnegative squares:
+\begin{equation}\label{eq:c1-pos}
+  C_1(t) \;=\; \sum_{j=1}^s \!\left( P_j(t)^2 + \sum_{\xi \in \mathcal{U}} |Q_{\xi, j}(t)|^2 \right) \;\ge\; P_j(t)^2 \qquad (\forall\, j \in \{1,\dots,s\},\; \forall\, t \in \R).
+\end{equation}
+Now write $S(i) - S(0) = (C_1(i) - S(0)) + \sum_{\zeta \ne 1} C_\zeta(i)\zeta^i$. The $K$ functions $\{i^r \zeta^i : \zeta \in \mathcal{Z},\; 0 \le r \le d(\zeta)\}$ form the solution basis of the order-$K$ homogeneous recurrence with characteristic polynomial $\prod_{\zeta \in \mathcal{Z}}(z - \zeta)^{d(\zeta)+1}$, so the $K \times K$ confluent Vandermonde evaluation matrix $V$ on $0 \le i < K$ is invertible (depending solely on $D$ and $F$, independent of $s$). Inverting $V$ against $|S(i) - S(0)| \le s^{-B}$ bounds every coefficient of $C_1(t) - S(0)$ by $\|V^{-1}\|_\infty s^{-B} = O_{D,F}(s^{-B})$. In particular, $C_1(0) \le s U^2 + O_{D,F}(s^{-B}) = O(s)$, and for every $t \in [0, s^2]$ we obtain
+\[
+  C_1(t) \;\le\; C_1(0) + \sum_{r=1}^{d(1)} O_{D,F}(s^{-B})\, s^{2r} \;=\; O(s) + O_{D,F}(s^{-2}) \;=\; O(s).
+\]
+
+\textbf{Step 4 (Lagrange interpolation and no-wrap lift).}
+By~\eqref{eq:c1-pos}, $|P_j(t)| \le \sqrt{C_1(t)} = O(\sqrt{s})$ on $[0, s^2]$ for every coordinate $j$. Interpolating the degree-$\le D$ polynomial $P_j(t)$ at the $D + 1$ equally spaced nodes $t_\ell = \frac{\ell}{D} s^2$ ($0 \le \ell \le D$) bounds every nonconstant coefficient $p_{j, r}$ ($1 \le r \le D$) by $O_D(\sqrt{s} / s^{2r})$, hence
+\[
+  |M_0 P_j(i) - M_0 P_j(0)| \;=\; O_{D,F,k}(s^{-3/2}) \;<\; \frac{1}{s} \qquad (0 \le i < k)
+\]
+for all sufficiently large $s$. Because $M_0 \tilde{u}_j(i) \in \Z$ for all $i$, we have $\{M_0 x_j(i)\} = \{M_0 P_j(i)\}$. By boundary removal, $\{M_0 P_j(0)\} \in [1/s, 1 - 1/s]$, so $M_0 P_j(i)$ never crosses an integer boundary on $0 \le i < k$. Therefore $\{M_0 x_j(i)\} = \{M_0 P_j(0)\} + M_0(P_j(i) - P_j(0))$ is a real polynomial of degree at most $D$ for every row $j$, establishing degree-$D$ admissibility of $[0, U)$ at length $k$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:asymp} (Asymptotic Rankin--O'Bryant Constant Collapse)}\label{sec:asymp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asymp}]
+\textbf{Part (1): Single-factor $\Phi_2$ collapse.}
+For $D \ge 1$, put $a := \lfloor D/3 \rfloor$ and $F_D(z) := \Phi_2(z)^a = (z+1)^a$. Here $\mathcal{U} = \{-1\}$, $\mathcal{U}\cdot\mathcal{U} = \{1\}$, and $a \le D$, so~\eqref{eq:klift} gives $K_{\mathrm{lift}}(D, F_D) = (2D+1) + (D+a) = 3D + a + 1 \le \frac{10}{3}D + 1$. Set $P_D(z) := (z+1)^a (z-1)^{D+1}$, of degree $N = D + a + 1 \le \frac{4}{3}D + 1$. For any $z = e^{i\theta}$ on $|z| = 1$, put $t := \sin^2(\theta/2) \in [0, 1]$; then $|z+1|^2 |z-1|^6 = 256\, t^3 (1 - t)$. The exact sum-of-squares factorization
+\[
+  27 - 256\, t^3 (1 - t) \;=\; (4t - 3)^2 (16 t^2 + 8 t + 3) \;\ge\; 0
+\]
+(machine-checked in \texttt{phi2\_\allowbreak cube\_\allowbreak sos\_\allowbreak identity} and \texttt{phi2\_\allowbreak cube\_\allowbreak bound\_\allowbreak rational}) proves $|z+1| |z-1|^3 \le 3\sqrt{3} = 3^{3/2}$ on $|z| = 1$. Writing $D = 3a + r$ ($r \in \{0,1,2\}$), we have $|P_D(z)| = |z-1|^{r+1} (|z+1||z-1|^3)^a \le 8 \cdot 3^{D/2}$ on $|z| = 1$. By Cauchy--Schwarz and Parseval's identity,
+\[
+  L(P_D) \;=\; \frac{1}{2}\|P_D\|_1 \;\le\; \frac{1}{2}\sqrt{N + 1}\,\|P_D\|_2 \;\le\; 4\sqrt{2D}\, 3^{D/2}.
+\]
+Thus for every stage $d = 2^j \le \frac{3}{10}(k - 1)$ (all $j \le n - 3$ once $k \ge 16$), Theorem~\ref{thm:rrcv} yields $\lgb(1/\rho_d) \le \frac{\lgb 3}{2} d + O(\lgb d)$. Substituting into~\eqref{eq:rankin-Ck} (with $\gamma \le 1$, $\lgb(1/\rho_{2^{n-2}}) \le 2^{n-2}$, and $\prod_{j=0}^{n-2} 2^j = 2^{(n-1)(n-2)/2}$) gives
+\[
+  \frac{C_k}{n \cdot 2^{(n-1)/2}} \;\le\; \left( \left(\frac{\lgb 3}{2}\right)^{n - O(1)} \prod_{j=0}^{n-3}\!\left(1 + O\!\left(\frac{j}{2^j}\right)\right) \right)^{1/n} \;\longrightarrow\; \frac{\lgb 3}{2} \;<\; 0.792482.
+\]
+
+\textbf{Part (2): Sudler $G_{33}$ collapse via pure $\ell^1$-submultiplicativity.}
+Consider $G_{33}(z) := \prod_{m=1}^{33}(z^m - 1) = (z - 1)^{33} F_0(z)$, where $F_0(z) = \prod_{q=2}^{33} \Phi_q(z)^{\lfloor 33/q \rfloor}$. Pure-kernel evaluation (\texttt{sudler\_\allowbreak G33\_\allowbreak asymptotic\_\allowbreak collapse\_\allowbreak certificate}) proves $G_{33}(1) = 0$, $L(G_{33}) = 3286$, and $\|G_{33}\|_1 = 6572$. For any $D \ge 33$, write $D + 1 = 33 r + s$ with $r = \lfloor (D + 1)/33 \rfloor$ and $0 \le s < 33$, and set $P_D(z) := G_{33}(z)^r (z - 1)^s = (z - 1)^{D+1} F_0(z)^r$. By unconditional polynomial $\ell^1$-submultiplicativity $\|A B\|_1 \le \|A\|_1 \|B\|_1$ (machine-checked in \texttt{polyL1\_\allowbreak mul\_\allowbreak le} and \texttt{polyL1\_\allowbreak pow\_\allowbreak le}),
+\[
+  L(P_D) \;=\; \frac{1}{2}\|G_{33}^r (z-1)^s\|_1 \;\le\; 2^{s-1}\,\|G_{33}\|_1^r \;\le\; 2^{32} \cdot 6572^{(D+1)/33}.
+\]
+Because the distinct root set $\mathcal{U}_0$ of $F_0$ is fixed (independent of $r$ and $D$), the squared frequency set $\mathcal{Z}_0 = \{1\} \cup \mathcal{U}_0 \cup (\mathcal{U}_0 \cdot \mathcal{U}_0)$ has a fixed cardinality $C_0 := |\mathcal{Z}_0|$, and every root multiplicity in $F_0^r$ is at most $16 r \le D$, so $d(\zeta) \le 2D$ for all $\zeta \in \mathcal{Z}_0$ and $K_{\mathrm{lift}}(D, F_0^r) \le C_0 (2D + 1)$. Hence for every stage $d = 2^j$ with $33 \le d \le (k - 1)/(3 C_0)$ (all but $O(1)$ stages out of $n$), Theorem~\ref{thm:rrcv} yields $\lgb(1/\rho_d) \le \frac{\lgb 6572}{33}\, d + 33$. Substituting into~\eqref{eq:rankin-Ck} and taking the $n$-th root yields
+\[
+  \limsup_{k \to \infty} \frac{C_k}{n \cdot 2^{(n-1)/2}} \;\le\; \frac{\lgb 6572}{33} \;<\; 0.38431 \;<\; 1. \qedhere
+\]
+\end{proof}
+
+\section{Curated $73$-Milestone Ladder and $963$-Length Comparison}\label{sec:results}
+
+We certify $73$ explicit cyclotomic-$\Delta$ milestones across $D \in \{8, 16, 32, 64, 128, 256\}$ using Theorem~\ref{thm:rrcv}. All $73$ are machine-checked in \texttt{Cyclotomic\allowbreak Delta\allowbreak Lifts.lean} and cross-checked by the standalone Python oracle:
+\begin{itemize}
+  \item $D = 8$ ($3$ milestones): $1/21$ ($k \ge 154$), $1/18$ ($k \ge 273$), $1/16$ ($k \ge 342$, saving $4.000$ bits vs.\ $2^8$).
+  \item $D = 16$ ($12$ milestones): $1/3738$ ($k \ge 95$), $1/2076$ ($k \ge 99$), $1/1184$ ($k \ge 107$), $1/330$ ($k \ge 317$), $1/162$ ($k \ge 946$, saving $8.660$ bits vs.\ $2^{16}$, $31\times$ above $163/820125$).
+  \item $D = 32$ ($19$ milestones): $1/1166803110$ ($k \ge 98$), $1/43823002$ ($k \ge 108$, saving $6.615$ bits), $1/1205226$ ($k \ge 215$, saving $11.799$ bits), $1/60706$ ($k \ge 668$, saving $16.110$ bits).
+  \item $D = 64$ ($17$ milestones): $\Phi_2^{22}$ at $k \ge 215$ ($50.760$ bits, saving $13.240$ bits), $\Phi_2^{16}\Phi_3^{16}$ at $k \ge 431$ ($40.299$ bits), $\Phi_2^{26}\Phi_3^{13}\Phi_4^7$ at $k \ge 667$ ($L = 165429396236$, $37.267$ bits, saving $26.733$ bits).
+  \item $D = 128$ ($13$ milestones): $\Phi_2^{43}$ at $k \ge 428$ ($101.451$ bits, saving $26.549$ bits), $\Phi_2^{29}\Phi_3^{34}$ at $k \ge 862$ ($79.794$ bits, saving $48.206$ bits).
+  \item $D = 256$ ($9$ milestones): $\Phi_2^{86}$ at $k \ge 855$ ($202.896$ bits, saving $53.104$ bits).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Certified $6$-decimal flagship comparison against \texttt{ZachL111/\allowbreak period-six-lifts}~\cite{lewisp6} (all $21$ rows machine-checked in \texttt{flagship\_\allowbreak 21\_\allowbreak records\_\allowbreak certified}; all $963/963$ lengths $62 \le k \le 1024$ certified in \texttt{verify\_\allowbreak all\_\allowbreak tier\_\allowbreak rankin.py}; uniform all-$k \ge 62$ dominance proved in \texttt{uniform\_\allowbreak stage\_\allowbreak dominance\_\allowbreak all\_\allowbreak k\_\allowbreak ge\_\allowbreak 62}).}\label{tab:flagship}
+\small
+\begin{tabular}{r r r r r r}
+\toprule
+$k$ & $n$ & Our $C_k$ upper & Lewis~\cite{lewisp6} lower & Strict gap & Reduction \\
+\midrule
+  62 &  6 & 14.757336 & 14.814413 & $-0.057077$ &  0.39\% \\
+  63 &  6 & 14.637820 & 14.694435 & $-0.056615$ &  0.39\% \\
+  64 &  6 & 14.315650 & 14.371019 & $-0.055369$ &  0.39\% \\
+  65 &  7 & 29.500981 & 29.598756 & $-0.097775$ &  0.33\% \\
+  67 &  7 & 29.371581 & 29.468927 & $-0.097346$ &  0.33\% \\
+  68 &  7 & 29.174568 & 29.174617 & $-0.000049$ &  0.00\% \\
+  95 &  7 & 27.544656 & 27.684644 & $-0.139988$ &  0.51\% \\
+  98 &  7 & 27.030902 & 27.379461 & $-0.348559$ &  1.27\% \\
+ 108 &  7 & 25.410845 & 26.922624 & $-1.511779$ &  5.62\% \\
+ 128 &  7 & 24.120770 & 25.555798 & $-1.435028$ &  5.62\% \\
+ 194 &  8 & 42.707882 & 46.328793 & $-3.620911$ &  7.82\% \\
+ 215 &  8 & 40.131470 & 45.335526 & $-5.204056$ & 11.48\% \\
+ 256 &  8 & 38.459935 & 43.431116 & $-4.971181$ & 11.45\% \\
+ 386 &  9 & 65.756154 & 76.396194 & $-10.640040$ & 13.93\% \\
+ 428 &  9 & 62.030418 & 74.737354 & $-12.706936$ & 17.00\% \\
+ 512 &  9 & 59.566447 & 71.791489 & $-12.225042$ & 17.03\% \\
+ 668 & 10 & 103.456544 & 125.944314 & $-22.487770$ & 17.86\% \\
+ 770 & 10 & 100.223049 & 123.140750 & $-22.917701$ & 18.61\% \\
+ 855 & 10 &  95.164100 & 121.353422 & $-26.189322$ & 21.58\% \\
+1024 & 10 &  90.277853 & 116.676852 & $-26.398999$ & 22.63\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification Stack, Scope Boundary, and Disclosure}\label{sec:scope}
+
+\textbf{Lean~4.36.0 kernel verification.} The companion Lean~4.36.0 repository (\texttt{Base9\allowbreak Cyclotomic\allowbreak Rankin}, zero Mathlib, \texttt{autoImplicit = false}, \texttt{warningAsError = true}) builds cleanly under \texttt{lake build} and passes independent kernel checking via \texttt{lake env leanchecker --fresh Solution}. All $28$ audited declarations in \texttt{VerifyAxioms.lean} use zero \texttt{sorryAx}, zero custom axioms, and zero \texttt{native\_decide}, staying strictly within standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\textbf{Independent zero-float oracle.} \texttt{scripts/\allowbreak verify\_\allowbreak all\_\allowbreak tier\_\allowbreak rankin.py} runs a built-in AST self-audit forbidding all floating-point literals, \texttt{float()} calls, and \texttt{/} (\texttt{ast.Div}) operators, independently verifies all $1{,}458$ Base-$9$ triples, both asymptotic collapse constants, all $73$ cyclotomic-$\Delta$ milestones (cross-parsed against the Lean source), all $963/963$ strict rational interval comparisons ($62 \le k \le 1024$), $10/10$ message-tagged adversarial negative controls, and a live Lean~4 \texttt{sorry}-tamper rejection test.
+
+\textbf{Honest verification boundary and AI disclosure.} The finite algebraic, modular, polynomial $\ell^1$-submultiplicativity, sum-of-squares, uniform stage-dominance, and rational $\operatorname{atanh}$ interval theorems are kernel-checked in Lean~4.36.0. The analytic transfer steps (Rankin's composition theorem, confluent Vandermonde matrix inversion, Lagrange interpolation, and boundary trimming in Sections~\ref{sec:base9}--\ref{sec:asymp}, together with imported baseline stage densities from~\cite{lewispl,lewist6,donahuev67}) are proved at the manuscript level and are not formalized end-to-end in Lean. This preprint is unrefereed, makes no claim of human peer review, and does not resolve Erd\H{o}s Problem~\#142. AI research assistants assisted with exploration, proof drafting, Lean~4 formalization, and verification scripting under human direction and audit.
+
+\begin{thebibliography}{9}
+\bibitem{behrend1946}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{32} (1946), 331--332.
+\bibitem{donahuev67}
+A.~S.~Donahue, \emph{Campaign V67: Rankin M14 and Tier-7 M40}, GitHub repository, 2026,\\ \url{https://github.com/0thernes/erdos-142-battlespace-campaign-v67}.
+\bibitem{lewispl}
+Z.~J.~Lewis, \emph{Periodic components in constructions of progression-free sets}, preprint, December 2026,\\ \url{https://github.com/ZachL111/erdos-142/tree/dfe780e9/periodic-lifts}.
+\bibitem{lewist6}
+Z.~J.~Lewis, \emph{Tier-6 lower bounds for progression-free sets}, preprint, December 2026,\\ \url{https://github.com/ZachL111/erdos-142/tree/dfe780e9/tier-six-lifts}.
+\bibitem{lewisp6}
+Z.~J.~Lewis, \emph{A period-six exclusion for progression-free sets: Lower bounds from length $62$ onwards}, preprint, December 2026,\\ \url{https://github.com/ZachL111/erdos-142/tree/dfe780e9/period-six-lifts}.
+\bibitem{obryant2011}
+K.~O'Bryant, \emph{Sets of integers that do not contain long arithmetic progressions}, Electron.\ J.\ Combin.\ \textbf{18} (2011), P59.
+\bibitem{rankin1961}
+R.~A.~Rankin, \emph{Sets of integers containing not more than a given number of terms in arithmetical progression}, Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{65} (1961), 332--344.
+\end{thebibliography}
+
+\end{document}

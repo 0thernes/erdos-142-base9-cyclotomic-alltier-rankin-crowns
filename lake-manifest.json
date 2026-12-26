@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "base9_cyclotomic_rankin",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

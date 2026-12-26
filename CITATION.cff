@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this repository or preprint, please cite it as below."
+title: "Base-9 Period-Six Exclusion, Repeated-Root Confluent-Vandermonde Cyclotomic-Delta Lifting, and Breaking the Asymptotic Rankin-O'Bryant Constant Barrier"
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: "Apache-2.0"
+repository-code: "https://github.com/0thernes/erdos-142-base9-cyclotomic-alltier-rankin-crowns"
+keywords:
+  - "Erdos problem 142"
+  - "Rankin lower bounds"
+  - "progression-free sets"
+  - "cyclotomic polynomials"
+  - "confluent Vandermonde"
+  - "Lean 4"
